@@ -1,0 +1,29 @@
+name: Process email queue
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: irgbs-queue
+  cancel-in-progress: false
+jobs:
+  process:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Process one batch
+        env:
+          APP_URL: ${{ secrets.IRGBS_APP_URL }}
+          QUEUE_SECRET: ${{ secrets.IRGBS_QUEUE_SECRET }}
+        run: |
+          if [ -z "$APP_URL" ] || [ -z "$QUEUE_SECRET" ]; then
+            echo "::notice::Queue processing is not configured. Add IRGBS_APP_URL and IRGBS_QUEUE_SECRET repository secrets when ready."
+            exit 0
+          fi
+          curl --fail-with-body --silent --show-error \
+            --connect-timeout 10 --max-time 65 \
+            --request POST \
+            --header "Authorization: Bearer $QUEUE_SECRET" \
+            "${APP_URL%/}/api/queue/process"

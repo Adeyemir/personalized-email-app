@@ -1,0 +1,34 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1794820331186,
+      "tag": "0000_supreme_turbo",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1794911473869,
+      "tag": "0001_recipient_selection",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794912780490,
+      "tag": "0002_email_images_and_templates",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1794915322773,
+      "tag": "0003_visual_email_editor",
+      "breakpoints": true
+    }
+  ]
+}
